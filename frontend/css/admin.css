@@ -1,0 +1,24 @@
+@import 'color.css';
+
+body{
+    background-color: var(--yellowBg3);
+}
+
+.table-container {
+    display: flex;
+    justify-content: center;  
+    padding-right: 220px;  
+    padding-left: 220px;
+    padding-top: 20px;
+    padding-bottom: 0px;
+}
+
+.add_padding_custom{
+    display: flex;
+    justify-content: right;  
+    padding-top: 10px;
+    padding-right: 250px;
+}
+
+
+

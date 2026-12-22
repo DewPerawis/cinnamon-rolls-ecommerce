@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail</title>
+
+    <!-- Link for navbar & Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/navbar2.css"> <!-- Navbar styles -->
+    <link rel="stylesheet" href="../css/detail.css"> <!-- Detail page styles -->
+</head>
+
+<body>
+    <!-- Navbar Section -->
+    <header class="p-0 sticky-top">
+        <div class="container d-flex align-items-end justify-content-between py-1">
+            <!-- Logo -->
+            <a href="/home" class="text-decoration-none">
+                <button type="button" class="btn btn-danger padding_button">CinnamonRolls.</button>
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="btn btn-danger d-lg-none" style="padding-top: 1px; padding-bottom: 3px" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar for Large Screens -->
+            <ul class="nav d-none d-lg-flex ms-lg-auto me-3">
+                <li class="nav-item padding_circle"><a href="/team" class="nav-link icon-circle"><img src="/img/navbar/team.png" width="20" height="20"></a></li>
+                <li class="nav-item padding_circle"><a href="/contact" class="nav-link icon-circle"><img src="/img/navbar/contact.png" width="20" height="20"></a></li>
+                <li class="nav-item padding_circle"><a href="/search" class="nav-link icon-circle"><img src="/img/navbar/search.png" width="20" height="20"></a></li>
+                <li class="nav-item padding_circle"><a href="/home" class="nav-link icon-circle"><img src="/img/navbar/home.png" width="20" height="20"></a></li>
+                <li class="nav-item padding_circle"><a href="/cart" class="nav-link icon-circle"><img src="/img/navbar/cart.png" width="20" height="20"></a></li>
+                <li class="nav-item ms-1">
+                    <a href="/login" class="text-decoration-none align-items-end">
+                        <button type="button" class="btn btn-danger padding_button">Login</button>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Offcanvas Mobile Menu -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="list-unstyled">
+                <li><a href="/home" class="d-flex align-items-center"><img src="/img/navbar/home.png" width="20" height="20" class="me-2"> Home</a></li>
+                <li><a href="/login" class="d-flex align-items-center"><img src="/img/navbar/login.png" width="20" height="20" class="me-2"> Login</a></li>
+                <li><a href="/search" class="d-flex align-items-center"><img src="/img/navbar/search.png" width="20" height="20" class="me-2"> Search</a></li>
+                <li><a href="/team" class="d-flex align-items-center"><img src="/img/navbar/team.png" width="20" height="20" class="me-2"> Team</a></li>
+                <li><a href="/contact" class="d-flex align-items-center"><img src="/img/navbar/contact.png" width="20" height="20" class="me-2"> Contact</a></li>
+                <li><a href="/cart" class="d-flex align-items-center"><img src="/img/navbar/cart.png" width="20" height="20" class="me-2"> Cart</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Product Details Section -->
+    <div class="product-details pt-5">
+        <div class="product-image">
+            <!-- Bootstrap carousel for image slider -->
+            <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner" id="carouselImages">
+                    <!-- Images will be dynamically inserted here -->
+                </div>
+            </div>
+            <div class="thumbnail-container" id="thumbnailContainer">
+                <!-- Thumbnails will be dynamically inserted here -->
+            </div>
+        </div>
+        <div class="product-info">
+            <h2>Loading...</h2>
+            <p id="productType"></p>
+            <h3></h3>
+
+            <!-- Options offered by this product -->
+            <div class="option-group" id="colorOptions"></div>
+            <div class="option-group" id="switchOptions"></div>
+
+            <!-- Quantity Selector -->
+            <div class="item-selector" style="margin-bottom: 20px;">
+                <button onclick="changeCount(-1)">-</button>
+                <input type="number" id="itemCount" value="1" min="1">
+                <button onclick="changeCount(1)">+</button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button class="add-to-cart" disabled>Add to Cart</button>
+                <button class="buy-now" disabled>Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Section -->
+    <div class="details-section">
+        <h3>DETAIL</h3>
+        <p></p>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        const productId = new URLSearchParams(window.location.search).get('productId');
+        const countInput = document.getElementById('itemCount');
+        const title = document.querySelector('.product-info h2');
+        const selected = {};
+
+        function changeCount(step) {
+            const count = (parseInt(countInput.value, 10) || 1) + step;
+            countInput.value = Math.max(1, Math.min(count, Number(countInput.max) || count));
+        }
+        countInput.addEventListener('change', () => changeCount(0));
+
+        // Render one button per option and select the first one
+        function renderOptions(containerId, label, options) {
+            const buttons = options.map(option => {
+                const button = el('button', { className: 'option-btn' }, option.name);
+                button.addEventListener('click', () => {
+                    buttons.forEach(other => other.classList.toggle('selected', other === button));
+                    selected[label] = option.name;
+                });
+                return button;
+            });
+            if (!buttons.length) return;
+            document.getElementById(containerId).append(el('label', { className: 'me-2' }, `Choose ${label}:`), ...buttons);
+            buttons[0].click();
+        }
+
+        function renderPictures(product) {
+            const slides = document.getElementById('carouselImages');
+            const thumbnails = document.getElementById('thumbnailContainer');
+            const urls = product.pictures.length ? product.pictures.map(picture => picture.pic_url) : [''];
+            urls.forEach((url, index) => {
+                slides.append(el('div', { className: `carousel-item ${index === 0 ? 'active' : ''}` },
+                    productImage(url, product.prod_name, { className: 'd-block w-100' })));
+                const thumbnail = productImage(url, `${product.prod_name} picture ${index + 1}`, { className: 'img-thumbnail' });
+                thumbnail.addEventListener('click', () => {
+                    bootstrap.Carousel.getOrCreateInstance('#productCarousel').to(index);
+                });
+                thumbnails.append(thumbnail);
+            });
+        }
+
+        function addToCart(product) {
+            changeCount(0);
+            cart.add({
+                prod_id: product.prod_id,
+                name: product.prod_name,
+                price: product.prod_price,
+                image: product.pictures[0]?.pic_url,
+                options: Object.values(selected).join(' / '),
+            }, Number(countInput.value));
+        }
+
+        async function init() {
+            if (!productId) throw new Error('No product selected');
+            const product = await api(`/api/detail/${encodeURIComponent(productId)}`);
+
+            document.title = product.prod_name;
+            title.textContent = product.prod_name;
+            const stock = product.prod_quantity > 0 ? `${product.prod_quantity} in stock` : 'Out of stock';
+            document.getElementById('productType').textContent = `${product.prod_brand} · ${product.prod_type} · ${stock}`;
+            document.querySelector('.product-info h3').textContent = formatBaht(product.prod_price);
+            document.querySelector('.details-section p').textContent = product.prod_detail || '-';
+            renderPictures(product);
+            renderOptions('colorOptions', 'Color', product.colors);
+            renderOptions('switchOptions', 'Switch Type', product.switches);
+
+            if (product.prod_quantity > 0) {
+                countInput.max = product.prod_quantity;
+                const addButton = document.querySelector('.add-to-cart');
+                const buyButton = document.querySelector('.buy-now');
+                addButton.disabled = buyButton.disabled = false;
+                addButton.addEventListener('click', () => {
+                    addToCart(product);
+                    flashAdded(addButton);
+                });
+                // Prototype: there is no checkout, so "Buy Now" opens the cart
+                buyButton.addEventListener('click', () => {
+                    addToCart(product);
+                    window.location.href = pageUrl('cart');
+                });
+            }
+        }
+
+        init().catch(error => {
+            title.textContent = error.message;
+        });
+    </script>
+</body>
+</html>

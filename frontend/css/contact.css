@@ -1,0 +1,31 @@
+#map {
+    height: 100%;
+    width: 50%;
+  }
+  .map-wrapper {
+    text-align: center;
+  }
+  
+  gmp-map {
+    width: 500px;
+    height: 400px;
+    display: inline-block;
+  }
+  
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+.map-fallback {
+    display: inline-block;
+    max-width: 500px;
+    padding: 30px;
+    margin-bottom: 40px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f7ee;
+}

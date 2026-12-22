@@ -1,0 +1,69 @@
+/* General body styling */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to top, #fffae1 100%);
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* Carousel container */
+.wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.container .card {
+    width: 300px;
+    height: 480px;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.container .card .img_container img {
+    width: 100%;
+    height: 350px;
+    border-radius: 15px 15px 0 0;
+}
+
+.card .info {
+    padding: 15px;
+    text-align: center;
+}
+
+.card .info .name {
+    font-size: 18px;
+    font-weight: bold;
+    color: red;
+}
+
+.card .info .post {
+    font-size: 16px;
+    color: #333;
+    margin: 5px 0;
+}
+
+.card .info .about {
+    font-size: 14px;
+    color: #555;
+}
+
+.owl-nav .owl-prev,
+.owl-nav .owl-next {
+    color: black !important;
+    font-size: 30px !important;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.owl-nav .owl-prev {
+    left: -30px;
+}
+
+.owl-nav .owl-next {
+    right: -30px;
+}
