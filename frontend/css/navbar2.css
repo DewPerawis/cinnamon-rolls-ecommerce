@@ -1,68 +1,144 @@
 @import 'color.css';
 
-header{
-    background: var(--yellowNavBar);
+header {
+    background: #fffdf9;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+header > .container {
+    align-items: center !important;
+    min-height: 56px;
 }
 
 header .custom-padding {
-    padding-left: 160px; 
-    padding-right: 160px; 
-    padding-top: 3px; 
-    padding-bottom: 6px; 
+    padding: 3px 16px 6px;
 }
 
-header .padding_button{
-    padding-top: 3px;
-    padding-bottom: 3px;
+header .padding_button {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-weight: 600;
 }
 
-header .padding_circle{
-    padding-left: 4px; 
-    padding-right: 4px;
-    padding-top: 0.5px;
+/* Brand button. In the header .btn-danger is a theme colour, not a warning. */
+header .btn-danger {
+    --bs-btn-bg: var(--brand-primary);
+    --bs-btn-border-color: var(--brand-primary);
+    --bs-btn-hover-bg: var(--brand-primary-hover);
+    --bs-btn-hover-border-color: var(--brand-primary-hover);
+    --bs-btn-active-bg: var(--brand-primary-hover);
+    --bs-btn-active-border-color: var(--brand-primary-hover);
+}
+
+/* Login and Logout */
+header .nav .btn-danger {
+    --bs-btn-bg: var(--espresso);
+    --bs-btn-border-color: var(--espresso);
+    --bs-btn-hover-bg: var(--espresso-hover);
+    --bs-btn-hover-border-color: var(--espresso-hover);
+    --bs-btn-active-bg: var(--espresso-hover);
+    --bs-btn-active-border-color: var(--espresso-hover);
+}
+
+/* Mobile menu button */
+header .btn-danger[data-bs-toggle="offcanvas"] {
+    --bs-btn-bg: var(--bg-surface);
+    --bs-btn-border-color: var(--border-color);
+    --bs-btn-hover-bg: var(--brand-soft);
+    --bs-btn-hover-border-color: var(--border-color);
+    --bs-btn-active-bg: var(--brand-soft);
+    --bs-btn-active-border-color: var(--border-color);
+    min-height: 38px;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%232b211a' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+header .nav {
+    align-items: center;
+}
+
+header .padding_circle {
+    padding: 0 4px;
 }
 
 header .icon-circle {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 30px;  
-    height: 30px;
-    background-color: white;
-    border-radius: 50%; 
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2); 
-    text-decoration: none; 
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    text-decoration: none;
 }
 
 header .icon-circle img {
-    width: 20px;  
+    width: 20px;
     height: 20px;
 }
 
 header .icon-circle:hover {
-    background-color: #cfe394; 
+    background: var(--brand-soft);
 }
 
-.navbar-toggler-icon {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='white' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+/* Number of items in the cart, added by updateCartBadges() in app.js */
+.cart-badge {
+    display: inline-block;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--brand-primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+}
+
+.cart-badge[hidden] {
+    display: none;
+}
+
+header .icon-circle .cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+}
+
+.offcanvas-body .cart-badge {
+    margin-left: 8px;
 }
 
 .offcanvas-body a {
+    display: block;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    color: inherit;
     font-weight: normal;
     text-decoration: none;
-    color: inherit; 
-    padding: 10px; 
-    display: block; 
-    border-radius: 5px; 
 }
 
 .offcanvas-body a:hover {
-    text-decoration: none;
-    background-color: rgba(128, 128, 128, 0.2); 
-    transition: background-color 0.2s ease; 
+    background: var(--brand-soft);
 }
 
-.offcanvas-body li:hover {
-    background-color: rgba(128, 128, 128, 0.2);
-    border-radius: 5px;
+/* Notice shown by app.js on the static demo */
+.demo-banner {
+    padding: 8px 16px;
+    background: #2b211a;
+    color: #faf7f2;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.demo-banner code {
+    color: #f0c48a;
 }

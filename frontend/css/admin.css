@@ -1,24 +1,71 @@
 @import 'color.css';
 
-body{
-    background-color: var(--yellowBg3);
+.table_of_product {
+    max-width: 1120px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.admin-toolbar h1 {
+    margin: 0;
+    font-size: 26px;
 }
 
 .table-container {
-    display: flex;
-    justify-content: center;  
-    padding-right: 220px;  
-    padding-left: 220px;
-    padding-top: 20px;
-    padding-bottom: 0px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
 }
 
-.add_padding_custom{
-    display: flex;
-    justify-content: right;  
-    padding-top: 10px;
-    padding-right: 250px;
+#productTable {
+    --bs-table-bg: var(--bg-surface);
+    --bs-table-color: var(--text-primary);
+    --bs-table-hover-bg: var(--bg-page);
+    --bs-table-hover-color: var(--text-primary);
+    --bs-table-border-color: var(--border-color);
+    margin: 0;
 }
 
+#productTable th,
+#productTable td {
+    padding: 10px 14px;
+}
 
+#productTable thead th {
+    background: var(--espresso);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+}
 
+#productTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.product-name {
+    min-width: 150px;
+    font-weight: 600;
+}
+
+.product-actions {
+    white-space: nowrap;
+}
+
+.product-thumb {
+    background: var(--bg-subtle);
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}

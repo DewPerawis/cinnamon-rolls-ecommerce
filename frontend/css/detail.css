@@ -1,370 +1,207 @@
 @import 'color.css';
 
-body {
-    body {
-        background-color: #ffffff;
-        font-family: 'Arial', sans-serif;
-    }
-}
-
-.header {
-    background-color: red;
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
-    padding: 10px 20px;
-    display: inline-block;
-    border-radius: 10px;
-    position: absolute;
-    top: 10px;
-    left: 20px;
-    ;
-}
-
-.buyheader {
-    background-color: red;
-    color: white;
-    font-size: 10px;
-    font-weight: bold;
-    padding: 10px 30px;
-    display: inline-block;
-    border-radius: 10px;
-    position: absolute;
-
-}
-
-.recommend-section {
-
-    border: solid #FFD700;
-    padding: 20px;
-    border-radius: 15px;
-    margin-top: 30px;
-    width: 80%;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.recommend-header {
-    background-color: #FFD700;
-    display: flex;
-    align-items: center;
-    padding: 5px 20px;
-    font-weight: bold;
-    font-size: 18px;
-    border-radius: 15px;
-    margin-bottom: 15px;
-    width: fit-content;
-}
-
-.recommend-text {
-    margin-left: 10px;
-    color: white;
-    margin-top: -5px;
-    line-height: 1;
-
-}
-
-.recommend-container {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-}
-
-.recommend-box {
-
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-
-    width: 30%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.recommend-box img {
-    width: 100%;
-    border-radius: 10px;
-    transition: transform 0.3s ease;
-}
-
-.recommend-box img:hover {
-    transform: scale(1.1);
-}
-
-
-
-.buy-now {
-    background-color: #ff5733;
-    color: white;
-    padding: 10px 30px;
-}
-
-.header button {
-    background-color: red;
-    color: white;
-    padding: 5px 10px;
-    border: none;
-    cursor: pointer;
-}
-
-.container_ {
-    width: 80%;
-    margin: auto;
-
-    padding: 20px;
-}
-
-
-.buttons {
-    margin-top: 20px;
-}
-
-.buttons button {
-    padding: 10px;
-    margin-right: 10px;
-    border: none;
-    cursor: pointer;
-}
-
-.recommend {
-    margin-top: 30px;
-    background: #ffeb99;
-    padding: 10px;
-}
-
-.recommend-item img {
-    width: 120px;
-    height: auto;
-    border-radius: 10px;
-}
-
-.back {
-    position: relative;
-    top: 20px;
-    left: 10px;
-    background: black;
-    color: white;
-    padding: 10px 20px;
-    border: 3px solid blue;
-    border-radius: 5px;
-    font-size: 18px;
-    cursor: pointer;
-    z-index: 10;
-}
-
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #FFD966;
-    padding: 20px 40px;
-    height: 30px;
-
-}
-
-.log {
-    background-color: red;
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
-    padding: 10px 20px;
-    display: inline-block;
-    border-radius: 10px;
-    position: absolute;
-    top: 10px;
-    right: 20px;
-}
-
-.mini-img {
-    width: 30%;
-    cursor: pointer;
-}
-
-.option-btn {
-    border: 2px solid #ccc;
-    padding: 10px;
-    cursor: pointer;
-    margin-right: 5px;
-    border-radius: 10px;
-    font-size: 16px;
-    height: 40px; /* Fixed height */
-    width: auto; /* Dynamic width based on text */
-    display: inline-block;
-    text-align: center;
-    background-color: white; /* Default background color */
-    transition: background-color 0.3s, color 0.3s; /* Smooth transition for color changes */
-}
-
-/* Change color when the button is clicked (selected state) */
-.option-btn.selected {
-    background-color: var(--yellowBg); /* Highlight color */
-    color: black;
-    border-color: var(--yellowBg); /* Match border with background */
-}
-
-/* Add hover effect for better user experience */
-.option-btn:hover {
-    background-color: #f0f0f0; /* Light gray on hover */
-    border-color: #ccc;
-}
-
 .product-details {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: auto;
-    text-align: center;
-    gap: 20px;
-    margin-bottom: 10px;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 24px;
+    max-width: 1040px;
+    margin: 24px auto;
+    padding: 0 16px;
 }
 
-.product-image {
-    flex: 1;
-    max-width: 25%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.product-image,
+.product-info {
+    min-width: 0;
 }
 
-.product-image img {
+.product-info,
+.details-section {
+    padding: 24px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.product-info h2 {
+    margin-bottom: 4px;
+    font-size: 28px;
+}
+
+.product-info h3 {
+    margin-bottom: 20px;
+    color: var(--brand-primary);
+    font-weight: 700;
+}
+
+#productType {
+    color: var(--text-muted);
+}
+
+.carousel-inner img {
+    background: var(--bg-subtle);
     width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
 }
 
 .thumbnail-container {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
-    margin-top: 10px;
-    justify-content: center;
+    margin-top: 12px;
 }
 
 .thumbnail-container img {
-    width: 30%;
+    width: 68px;
+    height: 68px;
+    padding: 2px;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
     cursor: pointer;
-    border: 2px solid transparent;
-    transition: border 0.3s;
 }
 
 .thumbnail-container img:hover {
-    border: 2px solid #FFD700;
+    border-color: var(--brand-primary);
 }
 
-.product-info {
-    flex: 1;
-    max-width: 50%;
-
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.details-section {
-    text-align: center;
-    margin-top: 10px;
-    padding: 20px;
-
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    width: 80%;
-    margin: 10px auto;
-}
-
-.details-section img {
-    max-width: 60%;
-    height: auto;
-    margin-top: 10px;
-    border-radius: 10px;
-}
-
-.details-section h3 {
-    border-bottom: 5px solid gray;
-    padding-bottom: 10px;
-}
-
-/* กำหนดให้รูปภาพใน carousel มีขนาดเท่ากัน */
-.carousel-inner img {
-    width: 100%;
-    height: 400px; /* กำหนดความสูง */
-    object-fit: cover; /* ทำให้ภาพไม่ยืดหรือย่อจนผิดสัดส่วน */
-}
-
-/* กำหนดให้ thumbnail มีขนาดเท่ากัน */
-.thumbnail img {
-    width: 80px; /* กำหนดความกว้าง */
-    height: 80px; /* กำหนดความสูง */
-    object-fit: cover;
-    cursor: pointer;
-}
-
-/* เพิ่ม class selected สำหรับปุ่มที่เลือก */
-.option-btn.selected {
-    background-color: var(--yellowBg);
-    color: black;
-}
-
-/* Add padding between option lines */
 .option-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 20px;
 }
 
-/* Style for item selector buttons */
+.option-group:empty {
+    display: none;
+}
+
+.option-group label {
+    width: 100%;
+    font-weight: 600;
+}
+
+.option-btn {
+    padding: 7px 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    color: var(--text-primary);
+}
+
+.option-btn:hover {
+    border-color: var(--text-muted);
+}
+
+.option-btn.selected {
+    background: var(--brand-soft);
+    border-color: var(--brand-primary);
+    box-shadow: inset 0 0 0 1px var(--brand-primary);
+}
+
+.item-selector {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.item-selector button,
+.item-selector input {
+    height: 40px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    text-align: center;
+}
+
 .item-selector button {
-    padding: 10px 15px;
-    font-size: 16px;
-    border: 1px solid #ccc;
-    background-color: #f8f8f8;
-    cursor: pointer;
-    border-radius: 5px;
-    margin: 0 5px;
-    transition: background-color 0.3s;
+    width: 40px;
 }
 
 .item-selector button:hover {
-    background-color: #e0e0e0;
+    background: var(--brand-soft);
 }
 
-/* Style for input box */
 .item-selector input {
-    width: 50px;
-    text-align: center;
-    font-size: 16px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    margin: 0 5px;
+    width: 64px;
 }
 
-/* Center the button group */
 .button-group {
-    margin-top: 20px;
     display: flex;
-    justify-content: center; /* Center the buttons horizontally */
-    gap: 10px; /* Add spacing between the buttons */
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
-.add-to-cart, .buy-now {
+.add-to-cart,
+.buy-now {
+    flex: 1 1 130px;
     padding: 10px 20px;
-    font-size: 16px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
+    border: 1px solid var(--brand-primary);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
 }
 
 .add-to-cart {
-    background-color: #28a745;
-    color: white;
+    background: var(--bg-surface);
+    color: var(--brand-primary);
 }
 
 .add-to-cart:hover {
-    background-color: #218838;
+    background: var(--brand-soft);
 }
 
 .buy-now {
-    background-color: #007bff;
-    color: white;
+    background: var(--brand-primary);
+    color: #fff;
 }
 
 .buy-now:hover {
-    background-color: #0056b3;
+    background: var(--brand-primary-hover);
+}
+
+.add-to-cart:disabled,
+.buy-now:disabled {
+    background: var(--bg-subtle);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.details-section {
+    width: calc(100% - 32px);
+    max-width: 1008px;
+    margin: 0 auto 40px;
+}
+
+.details-section h3 {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 20px;
+}
+
+.details-section p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+    .product-details {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin: 16px auto;
+    }
+
+    .carousel-inner img {
+        height: 260px;
+    }
+
+    .product-info,
+    .details-section {
+        padding: 16px;
+    }
 }

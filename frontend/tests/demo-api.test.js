@@ -178,10 +178,19 @@ test('damaged stored data falls back to the sample data', async () => {
 });
 
 /** Runs app.js the way a page does and returns its helpers plus what they did. */
-function loadApp({ demo }) {
+function loadApp({ demo, cartLinks = {}, stored = new Map() }) {
   const calls = { fetch: [], demo: [], redirects: [], banners: 0 };
-  const node = () => ({ append() {}, addEventListener() {} });
+  const listeners = {};
+  const node = () => ({
+    children: [],
+    append(...children) { this.children.push(...children); },
+    addEventListener() {},
+    setAttribute(name, value) { this[name] = value; },
+    querySelector(selector) { return this.children.find((child) => `.${child.className}` === selector) ?? null; },
+  });
+  const links = Object.entries(cartLinks).map(([href, count]) => Array.from({ length: count }, () => Object.assign(node(), { href }))).flat();
   const window = {
+    addEventListener: (type, listener) => (listeners[type] = listener),
     API_BASE: 'http://api.test',
     location: { replace: (url) => calls.redirects.push(url) },
   };
@@ -195,11 +204,21 @@ function loadApp({ demo }) {
     window,
     fetch: reply(calls.fetch),
     sessionStorage: { getItem: () => 'token', removeItem() {} },
-    document: { addEventListener() {}, createElement: node, body: { prepend: () => calls.banners++ } },
+    localStorage: {
+      getItem: (key) => stored.get(key) ?? null,
+      setItem: (key, value) => stored.set(key, value),
+      removeItem: (key) => stored.delete(key),
+    },
+    document: {
+      addEventListener() {},
+      createElement: node,
+      querySelectorAll: (selector) => links.filter((link) => selector.includes(`a[href="${link.href}"]`)),
+      body: { prepend: () => calls.banners++ },
+    },
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8'), context);
-  const helpers = vm.runInContext('({ api, pageUrl, assetUrl, productImage })', context);
-  return { ...helpers, calls };
+  const helpers = vm.runInContext('({ api, pageUrl, assetUrl, productImage, cart })', context);
+  return { ...helpers, calls, links, listeners };
 }
 
 test('app.js uses clean URLs, fetch and no banner with Express', async () => {
@@ -222,4 +241,39 @@ test('app.js uses relative files, the demo API and a banner in demo mode', async
   await assert.rejects(api('/api/detail/1', { method: 'DELETE', auth: true }), { status: 401 });
   assert.equal(calls.demo[0][1].headers.Authorization, 'Bearer token');
   assert.deepEqual([calls.fetch.length, calls.banners, calls.redirects], [0, 1, ['./login.html']]);
+});
+
+test('the cart badge follows the number of items on every cart link', () => {
+  for (const [demo, href] of [[false, '/cart'], [true, './cart.html']]) {
+    const stored = new Map();
+    const { cart, links, listeners } = loadApp({ demo, cartLinks: { [href]: 2, '/home': 1 }, stored });
+    const [desktop, mobile, home] = links;
+    const expectBadge = (text, hidden) => {
+      for (const link of [desktop, mobile]) {
+        assert.equal(link.children.length, 1); // updated in place, not added again
+        assert.deepEqual([link.children[0].textContent, link.children[0].hidden], [text, hidden]);
+      }
+    };
+    expectBadge('0', true);
+
+    const item = { prod_id: 1, name: 'A', price: 10 };
+    cart.add(item, 2);
+    cart.add({ ...item, options: 'Red' });
+    assert.equal(cart.count(), 3);
+    expectBadge('3', false);
+    assert.equal(desktop.children[0]['aria-label'], '3 items in cart');
+
+    cart.setQuantity(1, 0);
+    expectBadge('2', false);
+    cart.setQuantity(0, 100);
+    expectBadge('99+', false);
+    cart.clear();
+    expectBadge('0', true);
+
+    // Another tab changed the cart
+    stored.set(cart.KEY, JSON.stringify([{ ...item, quantity: 4 }, { ...item, quantity: 'x' }]));
+    listeners.storage();
+    expectBadge('4', false);
+    assert.equal(home.children.length, 0);
+  }
 });

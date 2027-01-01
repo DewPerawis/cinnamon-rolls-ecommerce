@@ -1,7 +1,113 @@
-:root{
-    --yellowNavBar:#fadc4b;
-    --yellowBg:#ffeba5;
-    --yellowBg2:#fce572;
-    --yellowBg3:#f9f7ee;
-    --redButton:#ff4b4b;
+/* Shared palette, page defaults and button colours. Load Bootstrap first. */
+:root {
+    --bg-page: #faf7f2;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f3ede4;
+    --border-color: #e4d9c8;
+    --text-primary: #2b211a;
+    --text-muted: #6c5b4d;
+    --brand-primary: #8b4513;
+    --brand-primary-hover: #6e350d;
+    --brand-soft: #f5e6d3;
+    --espresso: #2b211a;
+    --espresso-hover: #3f3127;
+    --danger: #c0392b;
+    --danger-hover: #a02f23;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --shadow-sm: 0 2px 8px rgba(43, 33, 26, 0.06);
+
+    /* Names used by the original stylesheets */
+    --yellowNavBar: #fffdf9;
+    --yellowBg: var(--brand-soft);
+    --yellowBg2: var(--bg-subtle);
+    --yellowBg3: var(--bg-page);
+    --redButton: var(--brand-primary);
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+}
+
+body .text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Buttons: these set Bootstrap's own variables, so its states keep working */
+.btn-brand,
+.btn-espresso,
+.btn-danger {
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
+    --bs-btn-disabled-color: #fff;
+}
+
+.btn-brand {
+    --bs-btn-bg: var(--brand-primary);
+    --bs-btn-border-color: var(--brand-primary);
+    --bs-btn-hover-bg: var(--brand-primary-hover);
+    --bs-btn-hover-border-color: var(--brand-primary-hover);
+    --bs-btn-active-bg: var(--brand-primary-hover);
+    --bs-btn-active-border-color: var(--brand-primary-hover);
+    --bs-btn-disabled-bg: var(--brand-primary);
+    --bs-btn-disabled-border-color: var(--brand-primary);
+}
+
+.btn-espresso {
+    --bs-btn-bg: var(--espresso);
+    --bs-btn-border-color: var(--espresso);
+    --bs-btn-hover-bg: var(--espresso-hover);
+    --bs-btn-hover-border-color: var(--espresso-hover);
+    --bs-btn-active-bg: var(--espresso-hover);
+    --bs-btn-active-border-color: var(--espresso-hover);
+    --bs-btn-disabled-bg: var(--espresso);
+    --bs-btn-disabled-border-color: var(--espresso);
+}
+
+.btn-danger {
+    --bs-btn-bg: var(--danger);
+    --bs-btn-border-color: var(--danger);
+    --bs-btn-hover-bg: var(--danger-hover);
+    --bs-btn-hover-border-color: var(--danger-hover);
+    --bs-btn-active-bg: var(--danger-hover);
+    --bs-btn-active-border-color: var(--danger-hover);
+}
+
+.btn-outline-danger {
+    --bs-btn-color: var(--danger);
+    --bs-btn-border-color: var(--danger);
+    --bs-btn-hover-bg: var(--danger);
+    --bs-btn-hover-border-color: var(--danger);
+    --bs-btn-active-bg: var(--danger-hover);
+    --bs-btn-active-border-color: var(--danger-hover);
+}
+
+.btn-outline-brand,
+.btn-outline-neutral {
+    --bs-btn-bg: var(--bg-surface);
+    --bs-btn-active-bg: var(--brand-soft);
+    --bs-btn-hover-bg: var(--brand-soft);
+}
+
+.btn-outline-brand {
+    --bs-btn-color: var(--brand-primary);
+    --bs-btn-border-color: var(--brand-primary);
+    --bs-btn-hover-color: var(--brand-primary-hover);
+    --bs-btn-hover-border-color: var(--brand-primary-hover);
+    --bs-btn-active-color: var(--brand-primary-hover);
+    --bs-btn-active-border-color: var(--brand-primary-hover);
+}
+
+.btn-outline-neutral {
+    --bs-btn-color: var(--text-primary);
+    --bs-btn-border-color: var(--border-color);
+    --bs-btn-hover-color: var(--text-primary);
+    --bs-btn-hover-border-color: var(--text-muted);
+    --bs-btn-active-color: var(--text-primary);
+    --bs-btn-active-border-color: var(--text-muted);
 }

@@ -54,14 +54,19 @@
 
     <!-- Product Table Section -->
     <section class="table_of_product">
+        <div class="admin-toolbar">
+            <h1>Manage Products</h1>
+            <a href="/edit?mode=create" class="btn btn-brand fw-bold" title="Add product">+ Add Product</a>
+        </div>
+
         <div class="table-container table-responsive">
-            <table class="table table-bordered table-hover text-center table-responsive" id="productTable">
-                <thead class="table-dark">
+            <table class="table table-hover align-middle" id="productTable">
+                <thead>
                     <tr>
-                        <th>Product ID</th>
+                        <th>ID</th>
                         <th>Name</th>
-                        <th>Total</th>
-                        <th>Selling Price</th>
+                        <th class="text-end">Stock</th>
+                        <th class="text-end">Price</th>
                         <th>Detail</th>
                         <th>Photo</th>
                         <th>Action</th>
@@ -72,31 +77,27 @@
                 </tbody>
             </table>
         </div>
-
-        <!-- Add Button -->
-        <div class="text-end add_padding_custom pt-0">
-            <a href="/edit?mode=create" class="btn btn-success fw-bold" title="Add product" aria-label="Add product">+</a>
-        </div>
     </section>
 
     <script src="../js/config.js"></script>
     <script src="../js/app.js"></script>
     <script>
         const tableBody = document.getElementById('productTableBody');
-        const link = (href, text) => el('a', { href, className: 'btn btn-warning btn-sm' }, text);
+        const link = (href, text, style) => el('a', { href, className: `btn btn-${style} btn-sm` }, text);
 
         function productRow(product) {
             const deleteButton = el('button', { className: 'btn btn-danger btn-sm ms-1' }, 'Delete');
             deleteButton.addEventListener('click', () => deleteProduct(product.prod_id, product.prod_name));
             const cells = [
-                product.prod_id,
-                product.prod_name,
-                product.prod_quantity,
-                formatBaht(product.prod_price),
-                link(pageUrl('detail', `?productId=${product.prod_id}`), 'Product Details'),
-                productImage(product.pictures[0]?.pic_url, product.prod_name, { width: 50 }),
-            ].map(content => el('td', {}, content));
-            return el('tr', {}, ...cells, el('td', {}, link(pageUrl('edit', `?productId=${product.prod_id}`), 'Edit'), deleteButton));
+                [product.prod_id],
+                [product.prod_name, 'product-name'],
+                [product.prod_quantity, 'text-end'],
+                [formatBaht(product.prod_price), 'text-end'],
+                [link(pageUrl('detail', `?productId=${product.prod_id}`), 'Details', 'outline-neutral')],
+                [productImage(product.pictures[0]?.pic_url, product.prod_name, { className: 'product-thumb' })],
+            ].map(([content, className = '']) => el('td', { className }, content));
+            return el('tr', {}, ...cells, el('td', { className: 'product-actions' },
+                link(pageUrl('edit', `?productId=${product.prod_id}`), 'Edit', 'outline-brand'), deleteButton));
         }
 
         async function loadProducts() {

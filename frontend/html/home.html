@@ -63,8 +63,8 @@
         </div>
     </div>
     
-    <div class="container my-5 d-flex justify-content-center">
-        <div class="row bg-light rounded p-3 shadow-sm align-items-center" style="max-width: 800px; width: 100%;">
+    <div class="container my-4">
+        <div class="row hero align-items-center">
           
           <!-- รูปภาพด้านซ้าย -->
           <div class="col-md-5">
@@ -74,7 +74,7 @@
           <!-- ข้อความด้านขวา -->
           <div class="col-md-7">
             <h4 class="fw-bold">Build your own!</h4>
-            <p class="text-muted">
+            <p class="text-muted mb-0">
               
 Design a keyboard that fits your personality and needs. Choose your favorite switches, keycaps, and layout to create a truly unique typing experience. Whether you're a gamer, writer, or designer, building your own keyboard lets you take control of comfort, style, and performance
             </p>
@@ -85,11 +85,13 @@ Design a keyboard that fits your personality and needs. Choose your favorite swi
       
       
 
-      <section class="filters">
+      <section class="container filters">
         <div class="btn1">Custom Keyboard</div>
-        <button class="filter-btn" data-sort="prod_id">Default</button>
-        <button class="filter-btn" data-sort="prod_price">Price</button>
-        <button class="filter-btn" data-sort="prod_type">Type</button>
+        <div class="filter-buttons">
+          <button class="filter-btn" data-sort="prod_id">Default</button>
+          <button class="filter-btn" data-sort="prod_price">Price</button>
+          <button class="filter-btn" data-sort="prod_type">Type</button>
+        </div>
       </section>
       
 
@@ -106,6 +108,12 @@ Design a keyboard that fits your personality and needs. Choose your favorite swi
 
         // Show up to 9 products ordered by the chosen field
         function render(field) {
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                const active = button.dataset.sort === field;
+                button.classList.toggle('active', active);
+                button.setAttribute('aria-pressed', active);
+            });
+
             const sorted = [...products].sort((a, b) =>
                 typeof a[field] === 'number' ? a[field] - b[field] : String(a[field]).localeCompare(String(b[field])));
 

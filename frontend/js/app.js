@@ -92,6 +92,7 @@ const cart = {
   },
   save(items) {
     localStorage.setItem(this.KEY, JSON.stringify(items));
+    updateCartBadges();
   },
   /** Adds an item. The same product with the same options becomes one line. */
   add({ prod_id, name, price, image, options = '' }, quantity = 1) {
@@ -110,11 +111,31 @@ const cart = {
   },
   clear() {
     localStorage.removeItem(this.KEY);
+    updateCartBadges();
+  },
+  /** Number of items, counting quantities. */
+  count() {
+    return this.items().reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
   },
   total() {
     return this.items().reduce((sum, item) => sum + item.price * item.quantity, 0);
   },
 };
+
+/** Shows the number of items on every cart link in the navbar and the mobile menu. */
+function updateCartBadges() {
+  const count = cart.count();
+  for (const link of document.querySelectorAll('a[href="/cart"], a[href="./cart.html"]')) {
+    let badge = link.querySelector('.cart-badge');
+    if (!badge) {
+      badge = el('span', { className: 'cart-badge' });
+      link.append(badge);
+    }
+    badge.textContent = count > 99 ? '99+' : String(count);
+    badge.setAttribute('aria-label', `${count} ${count === 1 ? 'item' : 'items'} in cart`);
+    badge.hidden = count === 0;
+  }
+}
 
 /** Briefly shows "Added" on an add-to-cart button. */
 function flashAdded(button) {
@@ -137,12 +158,15 @@ function showDemoBanner() {
     window.resetDemoData();
     window.location.reload();
   });
-  document.body.prepend(el('div', { className: 'bg-dark text-white text-center small px-3 py-2', role: 'note' },
+  document.body.prepend(el('div', { className: 'demo-banner', role: 'note' },
     el('strong', {}, 'Static Demo Mode (GitHub Pages). '),
     'Sample data runs in your browser and product changes last only for this tab. For the real Express + MySQL 8 app, run ',
-    el('code', { className: 'text-warning' }, 'docker compose up --build'),
+    el('code', {}, 'docker compose up --build'),
     '. ',
     reset));
 }
+
+window.addEventListener('storage', updateCartBadges); // changes made in other tabs
+updateCartBadges();
 
 if (isDemo) showDemoBanner();

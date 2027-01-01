@@ -1,10 +1,17 @@
-/* General body styling */
+/* The profile pages load only this file, so the navbar and palette are imported here */
+@import 'navbar2.css';
+
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(to top, #fffae1 100%);
     text-align: center;
-    margin: 0;
-    padding: 0;
+}
+
+/* Header of the profile pages */
+header.bg-light {
+    background: #fffdf9 !important;
+}
+
+header .nav-link {
+    color: var(--text-primary);
 }
 
 /* Carousel container */
@@ -16,10 +23,13 @@ body {
 
 .container .card {
     width: 300px;
+    max-width: 100%;
+    margin: 0 auto;
     height: 480px;
     border-radius: 15px;
-    background: white;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background: var(--bg-surface);
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-sm);
     overflow: hidden;
 }
 
@@ -37,18 +47,18 @@ body {
 .card .info .name {
     font-size: 18px;
     font-weight: bold;
-    color: red;
+    color: var(--brand-primary);
 }
 
 .card .info .post {
     font-size: 16px;
-    color: #333;
+    color: var(--text-primary);
     margin: 5px 0;
 }
 
 .card .info .about {
     font-size: 14px;
-    color: #555;
+    color: var(--text-muted);
 }
 
 .owl-nav .owl-prev,
@@ -66,4 +76,15 @@ body {
 
 .owl-nav .owl-next {
     right: -30px;
+}
+
+/* Keep the arrows inside the screen when there is no margin beside the carousel */
+@media (max-width: 1260px) {
+    .owl-nav .owl-prev {
+        left: 0;
+    }
+
+    .owl-nav .owl-next {
+        right: 0;
+    }
 }

@@ -34,14 +34,29 @@
         </div>
     </header>
 
+    <!-- Offcanvas Mobile Menu -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="list-unstyled">
+                <li><a href="/home" class="d-flex align-items-center"><img src="/img/navbar/home.png" width="20" height="20" class="me-2"> Home</a></li>
+                <li><a href="/admin" class="d-flex align-items-center"><img src="/img/navbar/menu.png" width="20" height="20" class="me-2"> Manage Products</a></li>
+                <li><a href="/login" data-logout class="d-flex align-items-center"><img src="/img/navbar/login.png" width="20" height="20" class="me-2"> Logout</a></li>
+            </ul>
+        </div>
+    </div>
+
     <!-- Back Button -->
-    <div class="text-start mt-3" style="margin-left: 150px;">
-        <a href="/admin" class="btn btn-secondary">BACK</a>
+    <div class="back-row">
+        <a href="/admin" class="btn btn-outline-neutral">← Back</a>
     </div>
 
     <!-- Form Section -->
     <div class="container_">
-        <div class="title" id="formTitle">Edit Product</div>
+        <h2 class="title" id="formTitle">Edit Product</h2>
         <form id="editProductForm">
             <!-- First Line: Product ID -->
             <div class="row" id="idRow">
@@ -92,34 +107,30 @@
                 </div>
             </div>
 
-            <!-- Sixth Line: Switches, Cases, and Keylangs -->
-            <div class="row">
-                <div class="col">
-                    <label for="prod_switch">Switch:</label>
+            <!-- Specifications: one checklist per dimension -->
+            <div class="checklist-grid">
+                <div>
+                    <label>Switch:</label>
                     <div id="prod_switch" class="scrollable-checklist"></div>
                 </div>
-                <div class="col">
-                    <label for="prod_case">Case:</label>
+                <div>
+                    <label>Case:</label>
                     <div id="prod_case" class="scrollable-checklist"></div>
                 </div>
-                <div class="col">
-                    <label for="prod_keylang">Keylang:</label>
+                <div>
+                    <label>Key language:</label>
                     <div id="prod_keylang" class="scrollable-checklist"></div>
                 </div>
-            </div>
-
-            <!-- Seventh Line: Size, Connection, and Color -->
-            <div class="row">
-                <div class="col">
-                    <label for="prod_size">Size:</label>
+                <div>
+                    <label>Size:</label>
                     <div id="prod_size" class="scrollable-checklist"></div>
                 </div>
-                <div class="col">
-                    <label for="prod_connection">Connection:</label>
+                <div>
+                    <label>Connection:</label>
                     <div id="prod_connection" class="scrollable-checklist"></div>
                 </div>
-                <div class="col">
-                    <label for="prod_color">Color:</label>
+                <div>
+                    <label>Color:</label>
                     <div id="prod_color" class="scrollable-checklist"></div>
                 </div>
             </div>
@@ -131,7 +142,7 @@
                     <div id="imageContainer">
                         <!-- Dynamic image fields will be added here -->
                     </div>
-                    <button type="button" id="addImageButton" class="btn btn-primary mt-2">Add Image</button>
+                    <button type="button" id="addImageButton" class="btn btn-outline-brand">Add Image</button>
                 </div>
             </div>
 
@@ -143,20 +154,6 @@
             </div>
         </form>
     </div>
-
-    <style>
-        .scrollable-checklist {
-            max-height: 150px;
-            overflow-y: auto;
-            border: 1px solid #ccc;
-            padding: 10px;
-        }
-
-        .scrollable-checklist input {
-            width: auto;
-            margin: 0 6px 0 0;
-        }
-    </style>
 
     <script src="../js/config.js"></script>
     <script src="../js/app.js"></script>
@@ -191,10 +188,10 @@
 
         // Add image field dynamically. New pictures have no ID until they are saved.
         function addImageField(picId = '', picUrl = '') {
-            const removeButton = el('button', { type: 'button', className: 'btn btn-danger mb-3' }, 'Remove');
+            const removeButton = el('button', { type: 'button', className: 'btn btn-outline-danger' }, 'Remove');
             const row = el('div', { className: 'image-field mb-2 d-flex align-items-center' },
-                el('input', { type: 'text', className: 'pic-id form-control me-2 w-25', placeholder: 'New', value: picId, readOnly: true }),
-                el('input', { type: 'text', className: 'pic-url form-control me-2', placeholder: 'https://...', value: picUrl }),
+                el('input', { type: 'text', className: 'pic-id form-control', placeholder: 'New', value: picId, readOnly: true }),
+                el('input', { type: 'text', className: 'pic-url form-control', placeholder: 'https://...', value: picUrl }),
                 removeButton);
             removeButton.addEventListener('click', () => row.remove());
             field('imageContainer').append(row);

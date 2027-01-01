@@ -62,7 +62,7 @@
     </div>
 
     <!-- Product Details Section -->
-    <div class="product-details pt-5">
+    <div class="product-details">
         <div class="product-image">
             <!-- Bootstrap carousel for image slider -->
             <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
@@ -84,10 +84,10 @@
             <div class="option-group" id="switchOptions"></div>
 
             <!-- Quantity Selector -->
-            <div class="item-selector" style="margin-bottom: 20px;">
-                <button onclick="changeCount(-1)">-</button>
+            <div class="item-selector">
+                <button onclick="changeCount(-1)" aria-label="Decrease quantity">-</button>
                 <input type="number" id="itemCount" value="1" min="1">
-                <button onclick="changeCount(1)">+</button>
+                <button onclick="changeCount(1)" aria-label="Increase quantity">+</button>
             </div>
 
             <!-- Action Buttons -->
@@ -100,7 +100,7 @@
 
     <!-- Product Details Section -->
     <div class="details-section">
-        <h3>DETAIL</h3>
+        <h3>Details</h3>
         <p></p>
     </div>
 
@@ -129,7 +129,7 @@
                 return button;
             });
             if (!buttons.length) return;
-            document.getElementById(containerId).append(el('label', { className: 'me-2' }, `Choose ${label}:`), ...buttons);
+            document.getElementById(containerId).append(el('label', {}, `Choose ${label}:`), ...buttons);
             buttons[0].click();
         }
 
